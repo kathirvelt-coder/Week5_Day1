@@ -53,3 +53,50 @@ python extract_pdf.py
 - Font-size-based heading detection
 - Structured JSON output
 - Performance measurement
+
+## Task 2 – Scanned PDF Extraction and OCR
+
+### Objective
+Extract text from scanned PDFs using OCR as a fallback when normal PDF text extraction returns fewer than 20 characters.
+
+### Technologies
+- PyMuPDF – normal PDF text extraction
+- pdf2image – converts PDF pages into images
+- Tesseract OCR – recognizes text in scanned images
+- pytesseract – Python interface for Tesseract
+- Poppler – PDF rendering dependency
+
+### Implementation
+Created `ocr_extract.py` with an `extract_text(pdf_path)` function.
+
+1. First, PyMuPDF attempts normal text extraction.
+2. If a page contains fewer than 20 characters, it is converted into an image.
+3. Tesseract OCR extracts text from that image.
+4. The function returns page number, extraction method, and extracted text.
+
+### OCR Accuracy Comparison
+
+| Metric | Result |
+|---|---:|
+| Original word count | 80 |
+| OCR word count | 80 |
+| Approximate word-match accuracy | 100% |
+
+The comparison uses Python's `SequenceMatcher` on normalized word sequences.
+
+### Three Common OCR Failure Reasons and Improvements
+
+1. **Low resolution or blurry images**
+   - Problem: Characters become difficult to recognize.
+   - Improvement: Scan documents at 300 DPI or higher.
+
+2. **Skewed or rotated pages**
+   - Problem: Text alignment affects character recognition.
+   - Improvement: Deskew and rotate pages before OCR.
+
+3. **Incorrect or missing language data**
+   - Problem: Tesseract may misread words from an unsupported language.
+   - Improvement: Install the required language data and specify the correct language, such as `eng` or `tam`.
+
+### Result
+Successfully tested normal PDF extraction and automatic OCR fallback. The scanned sample achieved an approximate word-match accuracy of 100%.
