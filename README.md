@@ -100,3 +100,36 @@ The comparison uses Python's `SequenceMatcher` on normalized word sequences.
 
 ### Result
 Successfully tested normal PDF extraction and automatic OCR fallback. The scanned sample achieved an approximate word-match accuracy of 100%.
+
+## Task 2: HTML Parsing and Unified Document Loader
+
+### Features
+
+- Fetch HTML pages using Requests.
+- Parse HTML using BeautifulSoup.
+- Remove navigation, scripts, styles, footers, headers and sidebars.
+- Extract clean text using `get_text(separator="\n", strip=True)`.
+- Implement a unified `load_document(path)` function.
+- Support PDF, DOCX, XLSX and HTML files.
+- Return text, source and page_or_section metadata.
+- Handle unsupported file types and missing files.
+
+### Test Results
+
+| File Type | Items Extracted | Time (seconds) |
+|---|---:|---:|
+| PDF | 12 | 0.0109 |
+| DOCX | 26 | 0.0234 |
+| XLSX | 470 | 0.6043 |
+| HTML | 1 | 0.2194 |
+
+### Error Handling
+
+- Unsupported file: ValueError
+- Missing file: FileNotFoundError
+
+### Run
+
+```bash
+python unified_loader.py
+```
